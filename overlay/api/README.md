@@ -157,6 +157,10 @@ A tap on the anchor toggles it; it hides after `TooltipStyle.autoDismissMillis` 
 anywhere closes it. Drive it from outside with `isVisible` + `onVisibilityChange`. It flips to the other
 side, or slides along the edge, when there is no room; the caret keeps pointing at the anchor.
 
+A tooltip shown while the pointer rests on its anchor (a desktop's) passes `isToggledByAnchor = false` and
+`isDismissibleOutside = false`: the layer that catches the dismissing tap lies over the anchor as well and
+would take the pointer from it, so the tooltip would close and open again for as long as the pointer stays.
+
 ## A snackbar
 
 ```kotlin

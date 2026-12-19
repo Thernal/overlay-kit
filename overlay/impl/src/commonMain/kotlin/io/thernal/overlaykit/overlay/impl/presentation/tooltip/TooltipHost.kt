@@ -22,8 +22,9 @@ internal fun TooltipHost(entry: TooltipEntry) {
     DismissAfterDelay(entry = entry, dismiss = dismiss)
 
     // While the tooltip is up a tap anywhere closes it and goes no further. While it fades out,
-    // touches pass through again.
-    if (entry.isVisible) {
+    // touches pass through again. One that is not dismissed outside never catches: this layer lies
+    // over the anchor too, and an anchor that listens for hover would lose the pointer to it.
+    if (entry.isVisible && entry.isDismissibleOutside) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -39,6 +40,7 @@ internal fun TooltipHost(entry: TooltipEntry) {
         style = entry.style,
         isVisible = entry.isVisible,
         showKey = entry.showToken,
+        isCatchingTaps = entry.isDismissibleOutside,
         content = entry.content,
     )
 }

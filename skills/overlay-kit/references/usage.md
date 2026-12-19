@@ -47,6 +47,8 @@ OverlayTooltip(tooltipContent = { BasicText("Copied", style = TextStyle(color = 
 ```
 
 Controlled: `isVisible` + `onVisibilityChange` (both). `TooltipStyle(autoDismissMillis = 0)` keeps it.
+On hover (desktop): controlled, with `isToggledByAnchor = false` **and** `isDismissibleOutside = false` — else the
+tap-catching layer takes the pointer from the anchor and the tooltip flickers.
 
 ## Snackbar
 

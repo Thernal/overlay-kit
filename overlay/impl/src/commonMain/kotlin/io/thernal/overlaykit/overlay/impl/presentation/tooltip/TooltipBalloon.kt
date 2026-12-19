@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
  * when [isVisible] turns true (springing from the caret's tip) and fades out when it turns false;
  * a new [showKey] restarts the pop. The balloon's shape follows the placement the layout resolved,
  * read in the draw phase, so a balloon flipped to the other side of its anchor redraws without
- * recomposing.
+ * recomposing. [isCatchingTaps] false lets the pointer through the balloon to what it covers.
  */
 @Composable
 internal fun TooltipBalloon(
@@ -44,6 +44,7 @@ internal fun TooltipBalloon(
     style: TooltipStyle,
     isVisible: Boolean,
     showKey: Any?,
+    isCatchingTaps: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val layoutState = remember(anchorId) { AnchoredOverlayState() }
@@ -71,10 +72,16 @@ internal fun TooltipBalloon(
     ) {
         Box(
             modifier = Modifier
-                // Taps on the balloon stay on it; the dismiss catcher behind must not see them.
-                .pointerInput(Unit) {
-                    detectTapGestures(onTap = {})
-                }
+                .then(
+                    if (isCatchingTaps) {
+                        // Taps on the balloon stay on it; the dismiss catcher behind must not see them.
+                        Modifier.pointerInput(Unit) {
+                            detectTapGestures(onTap = {})
+                        }
+                    } else {
+                        Modifier
+                    },
+                )
                 .semantics {
                     liveRegion = LiveRegionMode.Polite
                 }

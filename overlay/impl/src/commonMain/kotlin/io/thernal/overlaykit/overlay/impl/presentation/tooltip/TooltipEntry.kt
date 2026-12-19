@@ -9,6 +9,7 @@ internal class TooltipEntry(
     val anchorId: OverlayAnchorId,
     val onDismissRequest: () -> Unit,
     val isVisible: Boolean,
+    val isDismissibleOutside: Boolean,
     val placement: OverlayPlacement,
     val style: TooltipStyle,
     val showToken: Int,

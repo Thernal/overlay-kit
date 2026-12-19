@@ -12,6 +12,10 @@ import io.thernal.overlaykit.overlay.api.presentation.theme.OverlayTheme
  *
  * Leave [isVisible] null to let the tooltip keep its own state; pass it, with
  * [onVisibilityChange], to drive it from outside.
+ *
+ * [isDismissibleOutside] false leaves the pointer alone: the tooltip catches no tap and lies over
+ * nothing that listens. A tooltip shown while the pointer rests on [content] needs it — the layer
+ * that catches taps would take the pointer from [content], which would close the tooltip again.
  */
 @Composable
 fun OverlayTooltip(
@@ -20,6 +24,7 @@ fun OverlayTooltip(
     isVisible: Boolean? = null,
     onVisibilityChange: ((Boolean) -> Unit)? = null,
     isToggledByAnchor: Boolean = true,
+    isDismissibleOutside: Boolean = true,
     placement: OverlayPlacement = OverlayPlacement.Bottom,
     style: TooltipStyle = OverlayTheme.styles.tooltip,
     content: @Composable BoxScope.() -> Unit,
@@ -32,6 +37,7 @@ fun OverlayTooltip(
             isVisible = isVisible,
             onVisibilityChange = onVisibilityChange,
             isToggledByAnchor = isToggledByAnchor,
+            isDismissibleOutside = isDismissibleOutside,
             placement = placement,
             style = style,
         ),

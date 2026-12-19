@@ -86,6 +86,7 @@ metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 
 # Conventions (build-logic)
 overlaykit-kmp-library = { id = "io.thernal.overlaykit.kmp.library" }
+overlaykit-kmp-desktop = { id = "io.thernal.overlaykit.kmp.desktop" }
 overlaykit-compose = { id = "io.thernal.overlaykit.compose" }
 overlaykit-injection = { id = "io.thernal.overlaykit.injection" }
 overlaykit-android-application = { id = "io.thernal.overlaykit.android.application" }

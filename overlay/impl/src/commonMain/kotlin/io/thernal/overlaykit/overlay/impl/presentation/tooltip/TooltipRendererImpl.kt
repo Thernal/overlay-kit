@@ -41,6 +41,7 @@ class TooltipRendererImpl : TooltipRenderer {
                 anchorId = anchorId,
                 onDismissRequest = { visibility.update(isVisible = false) },
                 isVisible = visibility.isShown,
+                isDismissibleOutside = params.isDismissibleOutside,
                 placement = params.placement,
                 style = params.style,
                 showToken = visibility.showToken,

@@ -7,6 +7,7 @@ data class TooltipParams(
     val isVisible: Boolean?,
     val onVisibilityChange: ((Boolean) -> Unit)?,
     val isToggledByAnchor: Boolean,
+    val isDismissibleOutside: Boolean,
     val placement: OverlayPlacement,
     val style: TooltipStyle,
 )

@@ -1,6 +1,6 @@
 # overlay-kit
 
-Overlays for a Compose Multiplatform app (android, iosArm64, iosSimulatorArm64) built on foundation
+Overlays for a Compose Multiplatform app (android, iosArm64, iosSimulatorArm64, and the desktop: `jvm`) built on foundation
 alone — no Material: dialogs, bottom sheets, dropdown menus, tooltips, snackbars and showcases, all drawn
 by one host at the root of the app, in the app's own composition rather than in separate windows.
 
